@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Zeel Prajapati — Electrical Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy: #0a1628;
+    --blue: #1a3a6e;
+    --accent: #2563eb;
+    --accent2: #38bdf8;
+    --gold: #f59e0b;
+    --light: #f0f4ff;
+    --muted: #64748b;
+    --white: #ffffff;
+    --card-bg: #ffffff;
+    --border: #e2e8f0;
+    --radius: 14px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light);
+    color: var(--navy);
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--navy); letter-spacing: 0.01em; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { font-size: 14px; color: var(--muted); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 60%, #1e40af 100%);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 7rem 2rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-inner { position: relative; max-width: 700px; }
+  .hero-badge {
+    display: inline-block; background: rgba(37,99,235,0.3);
+    border: 1px solid rgba(56,189,248,0.4);
+    color: var(--accent2); font-size: 13px; font-weight: 500;
+    padding: 6px 18px; border-radius: 100px; margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(42px, 7vw, 72px);
+    color: var(--white); line-height: 1.05; margin-bottom: 1rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-sub {
+    font-size: 18px; color: rgba(255,255,255,0.7); margin-bottom: 2rem;
+    line-height: 1.7; animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 2.5rem; animation: fadeUp 0.8s 0.25s ease both; }
+  .hero-tag {
+    background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85);
+    border: 1px solid rgba(255,255,255,0.15); font-size: 13px;
+    padding: 6px 14px; border-radius: 100px;
+  }
+  .hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; animation: fadeUp 0.8s 0.35s ease both; }
+  .btn-primary {
+    background: var(--accent); color: white; border: none;
+    padding: 13px 30px; border-radius: 100px; font-size: 15px; font-weight: 500;
+    cursor: pointer; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(37,99,235,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(37,99,235,0.5); }
+  .btn-outline {
+    background: transparent; color: white; border: 1px solid rgba(255,255,255,0.35);
+    padding: 13px 30px; border-radius: 100px; font-size: 15px; font-weight: 500;
+    cursor: pointer; text-decoration: none; transition: background 0.2s;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); }
+  .hero-contact { margin-top: 2.5rem; display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; animation: fadeUp 0.8s 0.45s ease both; }
+  .hero-contact span { font-size: 13px; color: rgba(255,255,255,0.55); }
+
+  /* STATS */
+  .stats-bar {
+    background: var(--white); border-bottom: 1px solid var(--border);
+    padding: 2rem; display: flex; justify-content: center; gap: 0; flex-wrap: wrap;
+  }
+  .stat-item { text-align: center; padding: 0.5rem 3rem; border-right: 1px solid var(--border); }
+  .stat-item:last-child { border-right: none; }
+  .stat-val { font-size: 32px; font-weight: 600; color: var(--accent); font-family: 'DM Serif Display', serif; }
+  .stat-lbl { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  /* SECTIONS */
+  .section { padding: 5rem 2rem; max-width: 1000px; margin: 0 auto; }
+  .section-label {
+    font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--accent); margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif; font-size: clamp(28px, 4vw, 40px);
+    color: var(--navy); margin-bottom: 3rem; line-height: 1.2;
+  }
+
+  /* CARDS */
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .card {
+    background: var(--card-bg); border-radius: var(--radius);
+    border: 1px solid var(--border); overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(10,22,40,0.1); }
+  .card-img {
+    width: 100%; height: 180px; object-fit: cover;
+    display: block; background: var(--light);
+  }
+  .card-body { padding: 1.25rem 1.5rem; }
+  .card-body h3 { font-size: 17px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+  .card-company { font-size: 13px; color: var(--accent); font-weight: 500; margin-bottom: 4px; }
+  .card-period { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+  .card-body ul { list-style: none; }
+  .card-body li { font-size: 13.5px; color: #374151; line-height: 1.65; padding: 3px 0 3px 14px; position: relative; }
+  .card-body li::before { content: '▸'; position: absolute; left: 0; color: var(--accent2); font-size: 10px; top: 5px; }
+  .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .ctag {
+    font-size: 11px; padding: 3px 10px; border-radius: 100px; font-weight: 500;
+    background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
+  }
+  .ctag.teal { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+  .ctag.amber { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+
+  /* EDU */
+  .edu-grid { display: grid; gap: 16px; }
+  .edu-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.5rem 2rem;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+    transition: box-shadow 0.2s;
+  }
+  .edu-card:hover { box-shadow: 0 8px 24px rgba(10,22,40,0.07); }
+  .edu-left h3 { font-size: 17px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+  .edu-left p { font-size: 14px; color: var(--muted); }
+  .edu-right { text-align: right; flex-shrink: 0; }
+  .edu-gpa { font-size: 20px; font-weight: 600; color: var(--accent); font-family: 'DM Serif Display', serif; }
+  .edu-yr { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .skill-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.25rem 1.5rem;
+  }
+  .skill-card h4 {
+    font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--accent); margin-bottom: 12px;
+  }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+  .spill {
+    font-size: 12px; padding: 4px 11px; border-radius: 100px;
+    background: #f8fafc; color: #334155; border: 1px solid var(--border);
+  }
+
+  /* PUBLICATIONS */
+  .pub-grid { display: grid; gap: 14px; }
+  .pub-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.5rem 2rem;
+    border-left: 4px solid var(--accent);
+  }
+  .pub-card h4 { font-size: 16px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+  .pub-card p { font-size: 13px; color: var(--muted); }
+  .pub-status {
+    display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 600;
+    padding: 3px 10px; border-radius: 100px;
+    background: #fffbeb; color: #b45309; border: 1px solid #fde68a;
+  }
+  .pub-done { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+
+  /* CONTACT STRIP */
+  .contact-strip {
+    background: var(--navy);
+    padding: 4rem 2rem; text-align: center;
+  }
+  .contact-strip h2 {
+    font-family: 'DM Serif Display', serif; font-size: 36px; color: white; margin-bottom: 1rem;
+  }
+  .contact-strip p { color: rgba(255,255,255,0.6); font-size: 16px; margin-bottom: 2rem; }
+  .contact-links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+  .contact-link {
+    background: rgba(255,255,255,0.08); color: white; border: 1px solid rgba(255,255,255,0.15);
+    padding: 12px 24px; border-radius: 100px; font-size: 14px; text-decoration: none;
+    font-weight: 500; transition: background 0.2s;
+  }
+  .contact-link:hover { background: rgba(255,255,255,0.15); }
+
+  /* FOOTER */
+  footer {
+    background: #060e1e; color: rgba(255,255,255,0.35);
+    text-align: center; padding: 1.5rem; font-size: 13px;
+  }
+
+  /* SECTION BG ALTERNATION */
+  .bg-white { background: var(--white); }
+  .bg-light { background: var(--light); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .stat-item { padding: 0.5rem 1.5rem; border-right: none; border-bottom: 1px solid var(--border); }
+    .stat-item:last-child { border-bottom: none; }
+    .edu-card { flex-direction: column; }
+    .edu-right { text-align: left; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Zeel Prajapati</div>
+  <div class="nav-links">
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#publications">Publications</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">⚡ Electrical Engineering Graduate Student</div>
+    <h1>Zeel Prajapati</h1>
+    <p class="hero-sub">Designing, prototyping, and validating electronics &amp; electromechanical systems for EV charging and high-voltage applications.</p>
+    <div class="hero-tags">
+      <span class="hero-tag">MATLAB / Simulink</span>
+      <span class="hero-tag">LTSpice</span>
+      <span class="hero-tag">Embedded Systems</span>
+      <span class="hero-tag">EV Charging</span>
+      <span class="hero-tag">PCB Design</span>
+      <span class="hero-tag">Motor Control</span>
+      <span class="hero-tag">NEC / IEC / SAE</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#experience" class="btn-primary">View Experience</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+    <div class="hero-contact">
+      <span>📍 West Haven, CT</span>
+      <span>📧 zeelp2507@gmail.com</span>
+      <span>📞 +1 (732) 585-6708</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-val">5+</div><div class="stat-lbl">Years Experience</div></div>
+  <div class="stat-item"><div class="stat-val">3</div><div class="stat-lbl">Industry Roles</div></div>
+  <div class="stat-item"><div class="stat-val">4+</div><div class="stat-lbl">Major Projects</div></div>
+  <div class="stat-item"><div class="stat-val">2</div><div class="stat-lbl">Publications</div></div>
+</div>
+
+<!-- EDUCATION -->
+<div class="bg-light">
+  <div class="section" id="education">
+    <div class="section-label">Background</div>
+    <div class="section-title">Education</div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-left">
+          <h3>Master of Science — Electrical Engineering</h3>
+          <p>University of New Haven · Connecticut, USA</p>
+        </div>
+        <div class="edu-right">
+          <div class="edu-gpa">3.03 / 4.00</div>
+          <div class="edu-yr">Expected Dec 2026</div>
+        </div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-left">
+          <h3>Bachelor of Science — Power Electronics Engineering</h3>
+          <p>Gujarat Technological University · Gujarat, India</p>
+        </div>
+        <div class="edu-right">
+          <div class="edu-gpa">3.1 / 4.00</div>
+          <div class="edu-yr">Jul 2021</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="bg-white">
+  <div class="section" id="experience">
+    <div class="section-label">Career</div>
+    <div class="section-title">Work Experience</div>
+    <div class="cards-grid">
+
+      <div class="card">
+        <img class="card-img" src="https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?w=600&q=80" alt="Design Engineering" />
+        <div class="card-body">
+          <h3>Design Engineer</h3>
+          <div class="card-company">Delta Associate Engineering Consultant</div>
+          <div class="card-period">Jun 2024 – Dec 2024 · Gujarat, India</div>
+          <ul>
+            <li>Developed analog &amp; digital schematics in Revit, CAD, and EasyPower with full NEC compliance</li>
+            <li>Reduced project delays by 21% via cross-functional MS Teams coordination</li>
+            <li>Streamlined engineering review cycles using ETAP and SKM technical reports</li>
+          </ul>
+          <div class="card-tags">
+            <span class="ctag">Revit</span>
+            <span class="ctag">ETAP</span>
+            <span class="ctag">NEC</span>
+            <span class="ctag">EasyPower</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img class="card-img" src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=600&q=80" alt="EV Charging" />
+        <div class="card-body">
+          <h3>Electronic Engineer</h3>
+          <div class="card-company">Harikrupa Automation Pvt. Ltd.</div>
+          <div class="card-period">Jan 2023 – May 2024 · Ahmedabad, India</div>
+          <ul>
+            <li>Designed &amp; certified EV charging systems compliant with IEC 61851 and SAE J1772</li>
+            <li>Improved motor control performance by 10% using MATLAB/Simulink feedback modeling</li>
+            <li>Secured field deployment safety approval for high-voltage systems per NEC Articles 110, 300, 450</li>
+            <li>Achieved 6% efficiency improvement through SPC and automated testing</li>
+          </ul>
+          <div class="card-tags">
+            <span class="ctag teal">EV Charging</span>
+            <span class="ctag teal">LTSpice</span>
+            <span class="ctag teal">IEC 61851</span>
+            <span class="ctag teal">SAE J1772</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img class="card-img" src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=600&q=80" alt="Production Engineering" />
+        <div class="card-body">
+          <h3>Production Engineer</h3>
+          <div class="card-company">Hitachi Hi-Rel Power Electronics</div>
+          <div class="card-period">Jul 2021 – Dec 2022 · Gujarat, India</div>
+          <ul>
+            <li>Drove 7% productivity increase by standardizing SOPs with KAIZEN principles</li>
+            <li>Reduced rework defects by 8% via C-based MATLAB/Simulink validation scripts</li>
+            <li>Improved efficiency by 5% through PCB debugging and Fishbone root cause analysis</li>
+          </ul>
+          <div class="card-tags">
+            <span class="ctag amber">KAIZEN</span>
+            <span class="ctag amber">PCB Debug</span>
+            <span class="ctag amber">SPC</span>
+            <span class="ctag amber">Fishbone RCA</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="bg-light">
+  <div class="section" id="projects">
+    <div class="section-label">Work</div>
+    <div class="section-title">Featured Projects</div>
+    <div class="cards-grid">
+
+      <div class="card">
+        <img class="card-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Power Grid" />
+        <div class="card-body">
+          <h3>Power System Network Expansion Planning</h3>
+          <div class="card-company">University of New Haven</div>
+          <div class="card-period">Jan 2026 – Present</div>
+          <ul>
+            <li>Modeled an IEEE 84-bus system in MATLAB using hybrid methods</li>
+            <li>Executed NEP for 3% annual load growth using EasyPower</li>
+            <li>Performed Load Flow Analysis via SKM, EasyPower, and ETAP</li>
+          </ul>
+          <div class="card-tags">
+            <span class="ctag">MATLAB</span>
+            <span class="ctag">EasyPower</span>
+            <span class="ctag">ETAP</span>
+            <span class="ctag">SKM</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img class="card-img" src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80" alt="Embedded Systems" />
+        <div class="card-body">
+          <h3>Microcontroller: Embedded Systems</h3>
+          <div class="card-company">University of New Haven</div>
+          <div class="card-period">Jan 2025 – May 2025</div>
+          <ul>
+            <li>Designed ARM Cortex-M interface with GPIO, ADC, and USART for real-time sensor feedback</li>
+            <li>Implemented C-based ADC motor speed control with 1–100 scaling on STM32</li>
+            <li>Programmed 56,000-baud serial communication with timer-driven task scheduling</li>
+          </ul>
+          <div class="card-tags">
+            <span class="ctag teal">ARM Cortex-M</span>
+            <span class="ctag teal">STM32</span>
+            <span class="ctag teal">C</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img class="card-img" src="https://images.unsplash.com/photo-1610440042657-612c34d95e9f?w=600&q=80" alt="EV Power Charger" />
+        <div class="card-body">
+          <h3>Power Charger for EVs</h3>
+          <div class="card-company">Vishwakarma Government Engineering College</div>
+          <div class="card-period">Mar 2020 – Mar 2021</div>
+          <ul>
+            <li>Designed EV charger with Power Factor Correction and DC-DC converters using TNY267 and TOP244 ICs</li>
+            <li>Implemented PWM controllers to reduce harmonic distortion</li>
+            <li>Optimized duty cycle control to minimize power losses across load conditions</li>
+          </ul>
+          <div class="card-tags">
+            <span class="ctag amber">PFC</span>
+            <span class="ctag amber">DC-DC</span>
+            <span class="ctag amber">PWM</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="bg-white">
+  <div class="section" id="skills">
+    <div class="section-label">Expertise</div>
+    <div class="section-title">Skills &amp; Tools</div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h4>Software &amp; Tools</h4>
+        <div class="skill-pills">
+          <span class="spill">MATLAB/Simulink</span>
+          <span class="spill">LTSpice</span>
+          <span class="spill">Revit</span>
+          <span class="spill">CAD</span>
+          <span class="spill">SKM</span>
+          <span class="spill">EasyPower</span>
+          <span class="spill">ETAP</span>
+          <span class="spill">MicroStation</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Programming &amp; Electronics</h4>
+        <div class="skill-pills">
+          <span class="spill">C</span>
+          <span class="spill">Python</span>
+          <span class="spill">PCB Design</span>
+          <span class="spill">PCB Debugging</span>
+          <span class="spill">Embedded Systems</span>
+          <span class="spill">Motor Control</span>
+          <span class="spill">Soldering</span>
+          <span class="spill">Microcontrollers</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Power Systems</h4>
+        <div class="skill-pills">
+          <span class="spill">High Voltage Systems</span>
+          <span class="spill">AC/DC Power</span>
+          <span class="spill">Load Flow Simulation</span>
+          <span class="spill">Short Circuit Calc</span>
+          <span class="spill">Relay Coordination</span>
+          <span class="spill">Ground Grid Design</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Standards &amp; Compliance</h4>
+        <div class="skill-pills">
+          <span class="spill">NEC Codes</span>
+          <span class="spill">IEC 61851</span>
+          <span class="spill">SAE J1772</span>
+          <span class="spill">ANSI Standards</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Process &amp; Quality</h4>
+        <div class="skill-pills">
+          <span class="spill">SPC</span>
+          <span class="spill">KAIZEN</span>
+          <span class="spill">Fishbone RCA</span>
+          <span class="spill">SOP Development</span>
+          <span class="spill">KPI Reporting</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Certifications</h4>
+        <div class="skill-pills">
+          <span class="spill">FE (EIT) — awaiting results</span>
+          <span class="spill">Technical Writing</span>
+          <span class="spill">Cross-functional Collaboration</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PUBLICATIONS -->
+<div class="bg-light">
+  <div class="section" id="publications">
+    <div class="section-label">Research</div>
+    <div class="section-title">Publications</div>
+    <div class="pub-grid">
+      <div class="pub-card">
+        <h4>Reliability and Resilience Enhancement in Smart Grids: A Systematic Review of IEEE Literature</h4>
+        <p>Zeel Prajapati · 2025</p>
+        <span class="pub-status">In Progress</span>
+      </div>
+      <div class="pub-card">
+        <h4>MATLAB-Based Six-Stage ECG Signal Processing Pipeline with High-Pass FIR Filtering and DC Offset Compensation</h4>
+        <p>Zeel Prajapati · 2025</p>
+        <span class="pub-status pub-done">Published</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-strip" id="contact">
+  <h2>Let's Connect</h2>
+  <p>Open to internship and full-time opportunities in electrical engineering, EV systems, and power electronics.</p>
+  <div class="contact-links">
+    <a href="mailto:zeelp2507@gmail.com" class="contact-link">📧 zeelp2507@gmail.com</a>
+    <a href="tel:+17325856708" class="contact-link">📞 +1 (732) 585-6708</a>
+    <a href="https://linkedin.com" class="contact-link" target="_blank">🔗 LinkedIn</a>
+  </div>
+</div>
+
+<footer>
+  © 2026 Zeel Prajapati · Electrical Engineering · University of New Haven
+</footer>
+
+</body>
+</html>
